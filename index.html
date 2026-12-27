@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCL 2018/19 Archive — Klasemen, Comeback &amp; Visualisasi Data</title>
+  <meta name="description" content="Portal visualisasi data interaktif UEFA Champions League 2018/19: klasemen lengkap 32 tim Grup A–H, 6 comeback fase gugur, top scorers, dan statistik dominasi negara." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Top Navigation Bar (Editorial Sports Style) -->
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect width="32" height="32" rx="6" fill="#0B1F3A"/>
+            <path d="M16 5L18.9 11.4L26 12.2L20.7 16.9L22.2 23.8L16 20.3L9.8 23.8L11.3 16.9L6 12.2L13.1 11.4L16 5Z" fill="#D71920"/>
+            <circle cx="16" cy="16" r="3" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>UCL ARCHIVE</strong>
+          <small>SEASON 2018/19</small>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#klasemen">Klasemen</a></li>
+        <li><a href="#bracket">Knockout</a></li>
+        <li><a href="#comeback">Comeback</a></li>
+        <li><a href="#leaders">Leaders</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+      </ul>
+
+      <a href="#sumber" class="nav-cta">DATA SOURCES</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Deep Navy, Geometric Pitch Pattern — No People Photos) -->
+  <header id="overview" class="hero-band">
+    <div class="hero-pitch-lines" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-content fade-in">
+        <span class="eyebrow">UEFA CHAMPIONS LEAGUE · 2018/19 SEASON REPORT</span>
+        <h1>THE SEASON OF<br /><span>IMPOSSIBLE COMEBACKS</span></h1>
+        <p class="hero-lead">
+          Analisis data nyata 125 pertandingan dan 366 gol pada musim paling penuh kejutan dalam sejarah modern Liga Champions — ketika dua <em>runner-up</em> grup yang nyaris tersingkir (<strong>Liverpool 9 poin</strong> &amp; <strong>Tottenham 8 poin</strong>) justru bertemu di partai puncak Madrid.
+        </p>
+
+        <!-- Key Stats Strip ala Broadcast Sports -->
+        <div class="hero-stats-strip">
+          <div class="hero-stat">
+            <strong class="kpi-value" data-target="125">0</strong>
+            <span>PERTANDINGAN</span>
+          </div>
+          <div class="hero-stat">
+            <strong class="kpi-value" data-target="366">0</strong>
+            <span>TOTAL GOL</span>
+          </div>
+          <div class="hero-stat hero-stat-accent">
+            <strong class="kpi-value" data-target="6">0</strong>
+            <span>EPIC COMEBACK</span>
+          </div>
+          <div class="hero-stat">
+            <strong class="kpi-value" data-target="12">0</strong>
+            <span>TOP SCORER</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Match Scoreboard Card (No People Photos, Real Club Logos) -->
+      <aside class="final-card fade-in delay-1" aria-label="Hasil Final UCL 2018/19">
+        <div class="final-card-top">
+          <span>FINAL · 1 JUNI 2019</span>
+          <span class="final-badge">ALL-ENGLISH FINAL</span>
+        </div>
+        <div class="final-venue">ESTADIO METROPOLITANO, MADRID</div>
+
+        <div class="final-scoreboard">
+          <div class="final-team">
+            <div class="club-logo-lg" id="finalLogoSpurs"></div>
+            <span class="team-name">TOTTENHAM</span>
+            <small>Runner-up Grup B (8 pts)</small>
+          </div>
+          <div class="final-score-box">
+            <span class="score-num">0</span>
+            <span class="score-sep">:</span>
+            <span class="score-num score-win">2</span>
+          </div>
+          <div class="final-team">
+            <div class="club-logo-lg" id="finalLogoLiverpool"></div>
+            <span class="team-name">LIVERPOOL</span>
+            <small>Runner-up Grup C (9 pts)</small>
+          </div>
+        </div>
+
+        <div class="final-scorers">
+          <span>Pencetak Gol: M. Salah 2' (P), D. Origi 87'</span>
+        </div>
+        <div class="final-note">
+          Tidak satu pun dari 8 juara grup yang berhasil menembus Final 2019.
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Crimson Red News Ticker Strip -->
+  <div class="ticker-bar">
+    <div class="container ticker-inner">
+      <span><strong>JUARA:</strong> LIVERPOOL (GELAR KE-6)</span>
+      <span class="sep">/</span>
+      <span><strong>RATA-RATA GOL:</strong> 2,93 PER LAGA</span>
+      <span class="sep">/</span>
+      <span><strong>TOP SCORER:</strong> LIONEL MESSI (12 GOL · BARCELONA)</span>
+      <span class="sep">/</span>
+      <span><strong>UNDERDOG TERBAIK:</strong> AJAX (SEMIFINAL)</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: GROUP STANDINGS (White Band — Modeled After Reference LEAGUE TABLE) -->
+  <section id="klasemen" class="band band-white">
+    <div class="container">
+      <div class="standings-layout fade-in">
+        <!-- Left Sidebar: Title, Group Tabs, & Summary -->
+        <div class="standings-sidebar">
+          <div class="section-heading">
+            <span class="section-kicker">FASE GRUP · 32 KLUB</span>
+            <h2>GROUP <span>STANDINGS</span></h2>
+            <p>
+              Pilih Grup A hingga H untuk melihat klasemen lengkap, atau tampilkan seluruh 32 peserta. Perhatikan posisi Liverpool (Grup C) dan Tottenham (Grup B) yang lolos dengan susah payah.
+            </p>
+          </div>
+
+          <div class="group-tabs" id="groupTabs" role="tablist" aria-label="Pilih Grup UCL">
+            <!-- Diisi dinamis oleh app.js -->
+          </div>
+
+          <div class="group-summary-card" id="groupSummaryCard">
+            <!-- Ringkasan grup terpilih diisi oleh app.js -->
+          </div>
+        </div>
+
+        <!-- Right Panel: Crisp Sports League Table -->
+        <div class="standings-table-wrap">
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="league-table">
+                <thead>
+                  <tr>
+                    <th class="col-pos">POS</th>
+                    <th class="col-club">CLUB</th>
+                    <th>P</th>
+                    <th>W</th>
+                    <th>D</th>
+                    <th>L</th>
+                    <th>GF</th>
+                    <th>GA</th>
+                    <th>GD</th>
+                    <th class="col-pts">PTS</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="standingsTableBody">
+                  <!-- Diisi dinamis oleh app.js -->
+                </tbody>
+              </table>
+            </div>
+            <div class="table-legend">
+              <span><i class="dot dot-q"></i> Lolos 16 Besar</span>
+              <span><i class="dot dot-finalist"></i> Finalis UCL 2018/19</span>
+              <span><i class="dot dot-uel"></i> Turun ke Europa League</span>
+              <span><i class="dot dot-out"></i> Tersingkir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: KNOCKOUT BRACKET (Light Cool Gray Band) -->
+  <section id="bracket" class="band band-muted">
+    <div class="container">
+      <div class="section-top-bar fade-in">
+        <div class="section-heading">
+          <span class="section-kicker">BAGAN BABAK GUGUR · 16 BESAR HINGGA FINAL</span>
+          <h2>KNOCKOUT <span>BRACKET</span></h2>
+          <p>Alur lengkap perjalanan 16 tim dari Babak 16 Besar, Perempat Final, Semifinal, hingga partai Final Madrid. Klik filter di samping untuk menyorot jalur tim tertentu.</p>
+        </div>
+        <div class="bracket-filters" id="bracketFilters" role="group" aria-label="Sorot Jalur Bracket">
+          <button type="button" class="bracket-btn active" data-highlight="all">Semua Duel</button>
+          <button type="button" class="bracket-btn" data-highlight="Liverpool">Jalur Liverpool</button>
+          <button type="button" class="bracket-btn" data-highlight="Tottenham">Jalur Tottenham</button>
+          <button type="button" class="bracket-btn" data-highlight="comeback">Sorot 6 Comeback</button>
+        </div>
+      </div>
+
+      <div class="bracket-scroll fade-in delay-1">
+        <div class="bracket-board" id="knockoutBracketBoard">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: KNOCKOUT COMEBACKS & CHART 1 (White Band) -->
+  <section id="comeback" class="band band-white">
+    <div class="container">
+      <div class="section-top-bar fade-in">
+        <div class="section-heading">
+          <span class="section-kicker">FASE GUGUR · 14 DUEL 2 LEG</span>
+          <h2>KNOCKOUT <span>COMEBACKS</span></h2>
+          <p>Perbandingan selisih gol tim pemenang pada Leg 1 (negatif = tertinggal) versus Leg 2 (positif = membalikkan agregat).</p>
+        </div>
+        <div class="control-group">
+          <label for="knockoutFilter">FILTER BABAK</label>
+          <select id="knockoutFilter" class="select-input">
+            <option value="comeback" selected>Hanya 6 Comeback Epik</option>
+            <option value="all">Semua Duel 2 Leg (14 Duel)</option>
+            <option value="R16">Babak 16 Besar (8 Duel)</option>
+            <option value="QF">Perempat Final (4 Duel)</option>
+            <option value="SF">Semifinal (2 Duel)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Chart 1 Card -->
+      <div class="panel-card fade-in delay-1">
+        <div class="chart-wrap chart-tall">
+          <canvas id="comebackChart"></canvas>
+        </div>
+        <div class="panel-footnote">
+          <strong>Insight:</strong> Klik label legend di atas grafik untuk menyembunyikan/menampilkan Leg 1 atau Leg 2. Liverpool mencatatkan ayunan terbesar musim ini: kalah <strong>0–3 (-3)</strong> di Camp Nou lalu menang <strong>4–0 (+4)</strong> di Anfield.
+        </div>
+      </div>
+
+      <!-- Match List Cards ala Reference UPCOMING MATCHES -->
+      <div class="sub-header fade-in delay-2">
+        <h3>REKAP 6 COMEBACK PALING DRAMATIS</h3>
+        <span>Tim yang kalah di Leg 1 namun lolos di Leg 2</span>
+      </div>
+      <div class="match-list fade-in delay-2" id="comebackMatchList">
+        <!-- Diisi dinamis oleh app.js dengan logo klub -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TOURNAMENT LEADERS — CHART 3 & CHART 4 (Deep Navy Band) -->
+  <section id="leaders" class="band band-navy">
+    <div class="container">
+      <div class="section-top-bar fade-in">
+        <div class="section-heading heading-light">
+          <span class="section-kicker kicker-red">STATISTIK INDIVIDU &amp; NEGARA</span>
+          <h2>TOURNAMENT <span>LEADERS</span></h2>
+          <p>Ironi top scorers non-finalis dan dominasi klub Inggris yang melesat dari 12,5% di fase grup menjadi 100% di Final.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid fade-in delay-1">
+        <!-- Chart 3: Top Scorers -->
+        <article class="navy-card">
+          <div class="card-header-compact">
+            <div>
+              <h3>TOP 10 PENCETAK GOL</h3>
+              <p>6 pencetak gol teratas semuanya gagal mencapai partai final.</p>
+            </div>
+            <select id="scorerFilter" class="select-input select-dark" aria-label="Filter Top Scorers">
+              <option value="all" selected>Semua Top 10</option>
+              <option value="finalist">Pemain Finalis</option>
+              <option value="non-finalist">Pemain Non-Finalis</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="scorerChart"></canvas>
+          </div>
+          <div class="top3-strip" id="topScorerBadges">
+            <!-- Mini badge top 3 dengan logo klub diisi app.js -->
+          </div>
+        </article>
+
+        <!-- Chart 4: Country Dominance -->
+        <article class="navy-card">
+          <div class="card-header-compact">
+            <div>
+              <h3>DOMINASI NEGARA PER BABAK</h3>
+              <p>Pilih tahap turnamen untuk melihat pergeseran kekuatan liga Eropa.</p>
+            </div>
+            <select id="stageFilter" class="select-input select-dark" aria-label="Pilih Tahap Turnamen">
+              <option value="group">Fase Grup (32 Tim)</option>
+              <option value="r16">Babak 16 Besar (16 Tim)</option>
+              <option value="qf" selected>Perempat Final (8 Tim)</option>
+              <option value="sf">Semifinal (4 Tim)</option>
+              <option value="final">Final (2 Tim)</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="countryChart"></canvas>
+          </div>
+          <div class="navy-footnote">
+            Klub Jerman &amp; Prancis habis di 16 Besar; 4 klub Inggris (Liverpool, Tottenham, Man City, Man United) seluruhnya lolos ke Perempat Final.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ATTACK VS DEFENSE SCATTER PLOT — CHART 2 (White Band) -->
+  <section id="analytics" class="band band-white">
+    <div class="container">
+      <div class="section-top-bar fade-in">
+        <div class="section-heading">
+          <span class="section-kicker">ANALISIS PERFORMA 32 TIM</span>
+          <h2>ATTACK VS <span>DEFENSE</span></h2>
+          <p>Sebaran Gol Dicetak (GF) vs Gol Kebobolan (GA) di Fase Grup. Semakin kanan-bawah berarti semakin tajam dan kokoh.</p>
+        </div>
+        <div class="control-group">
+          <label for="groupStatusFilter">FILTER STATUS</label>
+          <select id="groupStatusFilter" class="select-input">
+            <option value="all" selected>Semua 32 Tim</option>
+            <option value="finalist">Finalis (Liverpool &amp; Spurs)</option>
+            <option value="R16">Lolos 16 Besar (16 Tim)</option>
+            <option value="UEL">Turun ke Europa League (8 Tim)</option>
+            <option value="ELIM">Tersingkir (8 Tim)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-card fade-in delay-1">
+        <div class="chart-wrap chart-tall">
+          <canvas id="scatterChart"></canvas>
+        </div>
+        <div class="panel-footnote">
+          <strong>Insight:</strong> PSG (17 gol), Man City (16 gol), Porto (15 gol), dan Bayern (15 gol) jauh lebih dominan di fase grup dibanding Tottenham (9 GF, 10 GA — selisih gol -1) dan Liverpool (9 GF, 7 GA), namun justru keduanya bertemu di Final.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="sumber" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>SUMBER DATA RESMI</h4>
+        <ul class="source-list">
+          <li>
+            UEFA Official History —
+            <a href="https://www.uefa.com/uefachampionsleague/history/seasons/2019/" target="_blank" rel="noopener noreferrer">
+              uefa.com/uefachampionsleague/history/seasons/2019/
+            </a>
+          </li>
+          <li>
+            Wikipedia —
+            <a href="https://en.wikipedia.org/wiki/2018%E2%80%9319_UEFA_Champions_League" target="_blank" rel="noopener noreferrer">
+              en.wikipedia.org/wiki/2018–19_UEFA_Champions_League
+            </a>
+          </li>
+          <li>
+            FBref Champions League Stats —
+            <a href="https://fbref.com/en/comps/8/2018-2019/2018-2019-Champions-League-Stats" target="_blank" rel="noopener noreferrer">
+              fbref.com/en/comps/8/2018-2019/2018-2019-Champions-League-Stats
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-credit">
+        <strong>PROYEK AKHIR — CAK4XBB3 VISUALISASI DATA</strong>
+        <p>Fakultas Informatika · Telkom University</p>
+        <p class="footer-sub">HTML5 · CSS3 · JavaScript · Chart.js 4.4.3</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
