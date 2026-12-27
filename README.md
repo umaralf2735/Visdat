@@ -35,8 +35,7 @@ npx serve .
 - Vercel (deployment static)
 
 ## Anggota
-- [Nama Anggota 1] ([NIM])
-- [Nama Anggota 2] ([NIM])
-- [Nama Anggota 3] ([NIM])
-- [Nama Anggota 4] ([NIM])
-- [Nama Anggota 5] ([NIM]) *(hapus jika berjumlah 4 orang)*
+- [Araya Aliya Citranaya] ([1203230002])
+- [Ahmad Fitra Naufal] ([1203230032])
+- [Muhammad Umar Al Faruq] ([1203230004])
+
