@@ -34,6 +34,7 @@
         <li><a href="#klasemen">Klasemen</a></li>
         <li><a href="#bracket">Knockout</a></li>
         <li><a href="#comeback">Comeback</a></li>
+        <li><a href="#valuations">Valuasi</a></li>
         <li><a href="#leaders">Leaders</a></li>
         <li><a href="#analytics">Analytics</a></li>
       </ul>
@@ -155,6 +156,7 @@
                   <tr>
                     <th class="col-pos">POS</th>
                     <th class="col-club">CLUB</th>
+                    <th>VALUASI</th>
                     <th>P</th>
                     <th>W</th>
                     <th>D</th>
@@ -250,7 +252,98 @@
     </div>
   </section>
 
-  <!-- SECTION 3: TOURNAMENT LEADERS — CHART 3 & CHART 4 (Deep Navy Band) -->
+  <!-- SECTION 4: MARKET VALUE & DETAIL PEMAIN 2018/19 (Light Cool Gray Band) -->
+  <section id="valuations" class="band band-muted">
+    <div class="container">
+      <div class="section-top-bar fade-in">
+        <div class="section-heading">
+          <span class="section-kicker">TRANSFERMARKT 2018/19 · HARGA KLUB &amp; PEMAIN</span>
+          <h2>MARKET <span>VALUATION</span></h2>
+          <p>Perbandingan nilai pasar skuad 16 klub fase gugur, rata-rata usia, pelatih, serta harga pasar &amp; efisiensi gol 10 pemain tertajam pada musim 2018/19.</p>
+        </div>
+        <div class="control-group">
+          <label for="clubValueFilter">FILTER KLUB</label>
+          <select id="clubValueFilter" class="select-input">
+            <option value="all" selected>Semua 16 Klub Fase Gugur</option>
+            <option value="top8">Top 8 Skuad Termahal</option>
+            <option value="sf">4 Semifinalis &amp; Finalis</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3 Highlight Cards -->
+      <div class="val-kpi-grid fade-in">
+        <article class="val-kpi-card">
+          <span class="val-kicker">SKUAD TERMAHAL (GAGAL KE FINAL)</span>
+          <strong>€1,18 M</strong>
+          <p>Barcelona (€1,18M) &amp; Man City (€1,14M) menjadi dua skuad termahal Eropa, namun keduanya tersingkir sebelum Final.</p>
+        </article>
+        <article class="val-kpi-card val-kpi-accent">
+          <span class="val-kicker">UNDERDOG PALING EFISIEN</span>
+          <strong>€340 Jt</strong>
+          <p>Ajax (rata-rata usia 23,8 thn) menumbangkan Real Madrid (€960 Jt) &amp; Juventus (€770 Jt) dengan nilai skuad kurang dari separuhnya.</p>
+        </article>
+        <article class="val-kpi-card">
+          <span class="val-kicker">REKOR TRANSFER FINALIS</span>
+          <strong>€0 Belanja</strong>
+          <p>Tottenham (€790 Jt) tidak membeli satu pun pemain sepanjang musim 2018/19, namun berhasil melaju hingga Final Madrid.</p>
+        </article>
+      </div>
+
+      <!-- Chart 5: Horizontal Bar Nilai Pasar Skuad 16 Klub Gugur -->
+      <div class="panel-card fade-in delay-1">
+        <div class="chart-wrap chart-val">
+          <canvas id="clubValueChart"></canvas>
+        </div>
+        <div class="panel-footnote">
+          <strong>Insight:</strong> Arahkan kursor (<em>hover</em>) ke tiap batang klub untuk melihat <strong>nilai skuad (€ Juta)</strong>, <strong>rata-rata usia</strong>, <strong>pelatih musim 2018/19</strong>, dan <strong>capaian akhir</strong>. Warna merah = Finalis, Emas = Underdog Semifinalis (Ajax).
+        </div>
+      </div>
+
+      <!-- Tabel Detail Top 10 Pemain: Harga Pasar, Usia, Laga, Gol, Assist, Efisiensi -->
+      <div class="sub-header fade-in delay-2">
+        <div>
+          <h3>DETAIL HARGA PASAR &amp; EFISIENSI TOP 10 PENCETAK GOL (2018/19)</h3>
+          <span>Estimasi nilai pasar Transfermarkt 2018/19 dibandingkan kontribusi gol &amp; assist di UCL</span>
+        </div>
+        <div class="control-group">
+          <label for="playerSort">URUTKAN BERDASARKAN</label>
+          <select id="playerSort" class="select-input">
+            <option value="goals" selected>Gol Terbanyak</option>
+            <option value="value">Harga Pasar Termahal</option>
+            <option value="efficiency">Paling Efisien (€ / Gol)</option>
+            <option value="assists">Assist Terbanyak</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-card fade-in delay-2">
+        <div class="table-responsive">
+          <table class="league-table player-table">
+            <thead>
+              <tr>
+                <th class="col-pos">#</th>
+                <th class="col-club">PEMAIN &amp; KLUB</th>
+                <th>POSISI</th>
+                <th>USIA (18/19)</th>
+                <th>HARGA PASAR</th>
+                <th>LAGA</th>
+                <th>GOL</th>
+                <th>ASSIST</th>
+                <th>€ / GOL</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="playerValuationBody">
+              <!-- Diisi dinamis oleh app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TOURNAMENT LEADERS — CHART 3 & CHART 4 (Deep Navy Band) -->
   <section id="leaders" class="band band-navy">
     <div class="container">
       <div class="section-top-bar fade-in">
@@ -363,6 +456,12 @@
             FBref Champions League Stats —
             <a href="https://fbref.com/en/comps/8/2018-2019/2018-2019-Champions-League-Stats" target="_blank" rel="noopener noreferrer">
               fbref.com/en/comps/8/2018-2019/2018-2019-Champions-League-Stats
+            </a>
+          </li>
+          <li>
+            Transfermarkt (Estimasi Nilai Pasar 2018/19) —
+            <a href="https://www.transfermarkt.com/uefa-champions-league/startseite/pokalwettbewerb/CL/saison_id/2018" target="_blank" rel="noopener noreferrer">
+              transfermarkt.com/uefa-champions-league/saison_id/2018
             </a>
           </li>
         </ul>

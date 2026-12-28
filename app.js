@@ -75,57 +75,62 @@ function getClubLogoHTML(clubName, sizeClass = "club-logo-sm") {
 }
 
 /* --------------------------------------------------------------------------
-   1. DATASET NYATA: 32 Tim Fase Grup UCL 2018/19 (Lengkap P, W, D, L, GF, GA, Pts)
+   1. DATASET NYATA: 32 Tim Fase Grup UCL 2018/19 (Lengkap + Valuasi Skuad €M Transfermarkt 18/19)
    -------------------------------------------------------------------------- */
 const groupStageTeams = [
   // Grup A
-  { pos: 1, team: "Borussia Dortmund", group: "A", country: "Jerman", pld: 6, w: 4, d: 1, l: 1, gf: 10, ga: 2, pts: 13, status: "R16", fate: "Gugur 16 Besar" },
-  { pos: 2, team: "Atlético Madrid", group: "A", country: "Spanyol", pld: 6, w: 4, d: 1, l: 1, gf: 9, ga: 6, pts: 13, status: "R16", fate: "Gugur 16 Besar" },
-  { pos: 3, team: "Club Brugge", group: "A", country: "Belgia", pld: 6, w: 1, d: 3, l: 2, gf: 6, ga: 5, pts: 6, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "AS Monaco", group: "A", country: "Prancis", pld: 6, w: 0, d: 1, l: 5, gf: 2, ga: 14, pts: 1, status: "ELIM", fate: "Tersingkir di Grup" },
+  { pos: 1, team: "Borussia Dortmund", group: "A", country: "Jerman", valueM: 395, avgAge: 24.4, coach: "Lucien Favre", pld: 6, w: 4, d: 1, l: 1, gf: 10, ga: 2, pts: 13, status: "R16", fate: "Gugur 16 Besar" },
+  { pos: 2, team: "Atlético Madrid", group: "A", country: "Spanyol", valueM: 726, avgAge: 26.8, coach: "Diego Simeone", pld: 6, w: 4, d: 1, l: 1, gf: 9, ga: 6, pts: 13, status: "R16", fate: "Gugur 16 Besar" },
+  { pos: 3, team: "Club Brugge", group: "A", country: "Belgia", valueM: 105, avgAge: 24.9, coach: "Ivan Leko", pld: 6, w: 1, d: 3, l: 2, gf: 6, ga: 5, pts: 6, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "AS Monaco", group: "A", country: "Prancis", valueM: 315, avgAge: 24.1, coach: "Thierry Henry", pld: 6, w: 0, d: 1, l: 5, gf: 2, ga: 14, pts: 1, status: "ELIM", fate: "Tersingkir di Grup" },
 
   // Grup B
-  { pos: 1, team: "Barcelona", group: "B", country: "Spanyol", pld: 6, w: 4, d: 2, l: 0, gf: 14, ga: 5, pts: 14, status: "R16", fate: "Semifinalis" },
-  { pos: 2, team: "Tottenham Hotspur", group: "B", country: "Inggris", pld: 6, w: 2, d: 2, l: 2, gf: 9, ga: 10, pts: 8, status: "finalist", fate: "Runner-up Final" },
-  { pos: 3, team: "Inter Milan", group: "B", country: "Italia", pld: 6, w: 2, d: 2, l: 2, gf: 6, ga: 7, pts: 8, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "PSV Eindhoven", group: "B", country: "Belanda", pld: 6, w: 0, d: 2, l: 4, gf: 6, ga: 13, pts: 2, status: "ELIM", fate: "Tersingkir di Grup" },
+  { pos: 1, team: "Barcelona", group: "B", country: "Spanyol", valueM: 1180, avgAge: 26.7, coach: "Ernesto Valverde", pld: 6, w: 4, d: 2, l: 0, gf: 14, ga: 5, pts: 14, status: "R16", fate: "Semifinalis" },
+  { pos: 2, team: "Tottenham Hotspur", group: "B", country: "Inggris", valueM: 790, avgAge: 26.1, coach: "Mauricio Pochettino", pld: 6, w: 2, d: 2, l: 2, gf: 9, ga: 10, pts: 8, status: "finalist", fate: "Runner-up Final" },
+  { pos: 3, team: "Inter Milan", group: "B", country: "Italia", valueM: 555, avgAge: 27.6, coach: "Luciano Spalletti", pld: 6, w: 2, d: 2, l: 2, gf: 6, ga: 7, pts: 8, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "PSV Eindhoven", group: "B", country: "Belanda", valueM: 165, avgAge: 23.6, coach: "Mark van Bommel", pld: 6, w: 0, d: 2, l: 4, gf: 6, ga: 13, pts: 2, status: "ELIM", fate: "Tersingkir di Grup" },
 
   // Grup C
-  { pos: 1, team: "Paris Saint-Germain", group: "C", country: "Prancis", pld: 6, w: 3, d: 2, l: 1, gf: 17, ga: 9, pts: 11, status: "R16", fate: "Gugur 16 Besar" },
-  { pos: 2, team: "Liverpool", group: "C", country: "Inggris", pld: 6, w: 3, d: 0, l: 3, gf: 9, ga: 7, pts: 9, status: "finalist", fate: "JUARA UCL 2018/19" },
-  { pos: 3, team: "Napoli", group: "C", country: "Italia", pld: 6, w: 2, d: 3, l: 1, gf: 7, ga: 5, pts: 9, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "Red Star Belgrade", group: "C", country: "Serbia", pld: 6, w: 1, d: 1, l: 4, gf: 5, ga: 17, pts: 4, status: "ELIM", fate: "Tersingkir di Grup" },
+  { pos: 1, team: "Paris Saint-Germain", group: "C", country: "Prancis", valueM: 840, avgAge: 25.8, coach: "Thomas Tuchel", pld: 6, w: 3, d: 2, l: 1, gf: 17, ga: 9, pts: 11, status: "R16", fate: "Gugur 16 Besar" },
+  { pos: 2, team: "Liverpool", group: "C", country: "Inggris", valueM: 880, avgAge: 26.2, coach: "Jürgen Klopp", pld: 6, w: 3, d: 0, l: 3, gf: 9, ga: 7, pts: 9, status: "finalist", fate: "JUARA UCL 2018/19" },
+  { pos: 3, team: "Napoli", group: "C", country: "Italia", valueM: 530, avgAge: 26.9, coach: "Carlo Ancelotti", pld: 6, w: 2, d: 3, l: 1, gf: 7, ga: 5, pts: 9, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "Red Star Belgrade", group: "C", country: "Serbia", valueM: 52, avgAge: 26.5, coach: "Vladan Milojević", pld: 6, w: 1, d: 1, l: 4, gf: 5, ga: 17, pts: 4, status: "ELIM", fate: "Tersingkir di Grup" },
 
   // Grup D
-  { pos: 1, team: "FC Porto", group: "D", country: "Portugal", pld: 6, w: 5, d: 1, l: 0, gf: 15, ga: 6, pts: 16, status: "R16", fate: "Perempat Finalis" },
-  { pos: 2, team: "Schalke 04", group: "D", country: "Jerman", pld: 6, w: 3, d: 2, l: 1, gf: 6, ga: 4, pts: 11, status: "R16", fate: "Gugur 16 Besar" },
-  { pos: 3, team: "Galatasaray", group: "D", country: "Turki", pld: 6, w: 1, d: 1, l: 4, gf: 5, ga: 8, pts: 4, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "Lokomotiv Moscow", group: "D", country: "Rusia", pld: 6, w: 1, d: 0, l: 5, gf: 4, ga: 12, pts: 3, status: "ELIM", fate: "Tersingkir di Grup" },
+  { pos: 1, team: "FC Porto", group: "D", country: "Portugal", valueM: 255, avgAge: 25.7, coach: "Sérgio Conceição", pld: 6, w: 5, d: 1, l: 0, gf: 15, ga: 6, pts: 16, status: "R16", fate: "Perempat Finalis" },
+  { pos: 2, team: "Schalke 04", group: "D", country: "Jerman", valueM: 250, avgAge: 25.4, coach: "Domenico Tedesco", pld: 6, w: 3, d: 2, l: 1, gf: 6, ga: 4, pts: 11, status: "R16", fate: "Gugur 16 Besar" },
+  { pos: 3, team: "Galatasaray", group: "D", country: "Turki", valueM: 92, avgAge: 27.4, coach: "Fatih Terim", pld: 6, w: 1, d: 1, l: 4, gf: 5, ga: 8, pts: 4, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "Lokomotiv Moscow", group: "D", country: "Rusia", valueM: 98, avgAge: 28.2, coach: "Yuri Semin", pld: 6, w: 1, d: 0, l: 5, gf: 4, ga: 12, pts: 3, status: "ELIM", fate: "Tersingkir di Grup" },
 
   // Grup E
-  { pos: 1, team: "Bayern Munich", group: "E", country: "Jerman", pld: 6, w: 4, d: 2, l: 0, gf: 15, ga: 5, pts: 14, status: "R16", fate: "Gugur 16 Besar" },
-  { pos: 2, team: "Ajax", group: "E", country: "Belanda", pld: 6, w: 3, d: 3, l: 0, gf: 11, ga: 5, pts: 12, status: "R16", fate: "Semifinalis (Underdog)" },
-  { pos: 3, team: "Benfica", group: "E", country: "Portugal", pld: 6, w: 2, d: 1, l: 3, gf: 6, ga: 11, pts: 7, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "AEK Athens", group: "E", country: "Yunani", pld: 6, w: 0, d: 0, l: 6, gf: 2, ga: 13, pts: 0, status: "ELIM", fate: "Tersingkir di Grup" },
+  { pos: 1, team: "Bayern Munich", group: "E", country: "Jerman", valueM: 760, avgAge: 27.1, coach: "Niko Kovač", pld: 6, w: 4, d: 2, l: 0, gf: 15, ga: 5, pts: 14, status: "R16", fate: "Gugur 16 Besar" },
+  { pos: 2, team: "Ajax", group: "E", country: "Belanda", valueM: 340, avgAge: 23.8, coach: "Erik ten Hag", pld: 6, w: 3, d: 3, l: 0, gf: 11, ga: 5, pts: 12, status: "R16", fate: "Semifinalis (Underdog)" },
+  { pos: 3, team: "Benfica", group: "E", country: "Portugal", valueM: 265, avgAge: 25.1, coach: "Bruno Lage", pld: 6, w: 2, d: 1, l: 3, gf: 6, ga: 11, pts: 7, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "AEK Athens", group: "E", country: "Yunani", valueM: 46, avgAge: 26.8, coach: "Marinos Ouzounidis", pld: 6, w: 0, d: 0, l: 6, gf: 2, ga: 13, pts: 0, status: "ELIM", fate: "Tersingkir di Grup" },
 
   // Grup F
-  { pos: 1, team: "Manchester City", group: "F", country: "Inggris", pld: 6, w: 4, d: 1, l: 1, gf: 16, ga: 6, pts: 13, status: "R16", fate: "Perempat Finalis" },
-  { pos: 2, team: "Lyon", group: "F", country: "Prancis", pld: 6, w: 1, d: 5, l: 0, gf: 12, ga: 11, pts: 8, status: "R16", fate: "Gugur 16 Besar" },
-  { pos: 3, team: "Shakhtar Donetsk", group: "F", country: "Ukraina", pld: 6, w: 1, d: 3, l: 2, gf: 8, ga: 16, pts: 6, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "Hoffenheim", group: "F", country: "Jerman", pld: 6, w: 0, d: 3, l: 3, gf: 11, ga: 14, pts: 3, status: "ELIM", fate: "Tersingkir di Grup" },
+  { pos: 1, team: "Manchester City", group: "F", country: "Inggris", valueM: 1140, avgAge: 25.9, coach: "Pep Guardiola", pld: 6, w: 4, d: 1, l: 1, gf: 16, ga: 6, pts: 13, status: "R16", fate: "Perempat Finalis" },
+  { pos: 2, team: "Lyon", group: "F", country: "Prancis", valueM: 320, avgAge: 24.3, coach: "Bruno Génésio", pld: 6, w: 1, d: 5, l: 0, gf: 12, ga: 11, pts: 8, status: "R16", fate: "Gugur 16 Besar" },
+  { pos: 3, team: "Shakhtar Donetsk", group: "F", country: "Ukraina", valueM: 125, avgAge: 25.3, coach: "Paulo Fonseca", pld: 6, w: 1, d: 3, l: 2, gf: 8, ga: 16, pts: 6, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "Hoffenheim", group: "F", country: "Jerman", valueM: 225, avgAge: 25.6, coach: "Julian Nagelsmann", pld: 6, w: 0, d: 3, l: 3, gf: 11, ga: 14, pts: 3, status: "ELIM", fate: "Tersingkir di Grup" },
 
   // Grup G
-  { pos: 1, team: "Real Madrid", group: "G", country: "Spanyol", pld: 6, w: 4, d: 0, l: 2, gf: 12, ga: 5, pts: 12, status: "R16", fate: "Gugur 16 Besar (vs Ajax)" },
-  { pos: 2, team: "AS Roma", group: "G", country: "Italia", pld: 6, w: 3, d: 0, l: 3, gf: 11, ga: 8, pts: 9, status: "R16", fate: "Gugur 16 Besar" },
-  { pos: 3, team: "Viktoria Plzeň", group: "G", country: "Ceko", pld: 6, w: 2, d: 1, l: 3, gf: 7, ga: 16, pts: 7, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "CSKA Moscow", group: "G", country: "Rusia", pld: 6, w: 2, d: 1, l: 3, gf: 8, ga: 9, pts: 7, status: "ELIM", fate: "Tersingkir di Grup" },
+  { pos: 1, team: "Real Madrid", group: "G", country: "Spanyol", valueM: 960, avgAge: 26.4, coach: "Santiago Solari", pld: 6, w: 4, d: 0, l: 2, gf: 12, ga: 5, pts: 12, status: "R16", fate: "Gugur 16 Besar (vs Ajax)" },
+  { pos: 2, team: "AS Roma", group: "G", country: "Italia", valueM: 365, avgAge: 26.1, coach: "Eusebio Di Francesco", pld: 6, w: 3, d: 0, l: 3, gf: 11, ga: 8, pts: 9, status: "R16", fate: "Gugur 16 Besar" },
+  { pos: 3, team: "Viktoria Plzeň", group: "G", country: "Ceko", valueM: 34, avgAge: 28.4, coach: "Pavel Vrba", pld: 6, w: 2, d: 1, l: 3, gf: 7, ga: 16, pts: 7, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "CSKA Moscow", group: "G", country: "Rusia", valueM: 118, avgAge: 23.9, coach: "Viktor Goncharenko", pld: 6, w: 2, d: 1, l: 3, gf: 8, ga: 9, pts: 7, status: "ELIM", fate: "Tersingkir di Grup" },
 
   // Grup H
-  { pos: 1, team: "Juventus", group: "H", country: "Italia", pld: 6, w: 4, d: 0, l: 2, gf: 9, ga: 4, pts: 12, status: "R16", fate: "Perempat Finalis (vs Ajax)" },
-  { pos: 2, team: "Manchester United", group: "H", country: "Inggris", pld: 6, w: 3, d: 1, l: 2, gf: 7, ga: 4, pts: 10, status: "R16", fate: "Perempat Finalis" },
-  { pos: 3, team: "Valencia", group: "H", country: "Spanyol", pld: 6, w: 2, d: 2, l: 2, gf: 6, ga: 6, pts: 8, status: "UEL", fate: "Turun ke Europa League" },
-  { pos: 4, team: "Young Boys", group: "H", country: "Swiss", pld: 6, w: 1, d: 1, l: 4, gf: 4, ga: 12, pts: 4, status: "ELIM", fate: "Tersingkir di Grup" }
+  { pos: 1, team: "Juventus", group: "H", country: "Italia", valueM: 770, avgAge: 28.1, coach: "Massimiliano Allegri", pld: 6, w: 4, d: 0, l: 2, gf: 9, ga: 4, pts: 12, status: "R16", fate: "Perempat Finalis (vs Ajax)" },
+  { pos: 2, team: "Manchester United", group: "H", country: "Inggris", valueM: 770, avgAge: 26.5, coach: "Ole Gunnar Solskjær", pld: 6, w: 3, d: 1, l: 2, gf: 7, ga: 4, pts: 10, status: "R16", fate: "Perempat Finalis" },
+  { pos: 3, team: "Valencia", group: "H", country: "Spanyol", valueM: 390, avgAge: 26.2, coach: "Marcelino", pld: 6, w: 2, d: 2, l: 2, gf: 6, ga: 6, pts: 8, status: "UEL", fate: "Turun ke Europa League" },
+  { pos: 4, team: "Young Boys", group: "H", country: "Swiss", valueM: 64, avgAge: 25.7, coach: "Gerardo Seoane", pld: 6, w: 1, d: 1, l: 4, gf: 4, ga: 12, pts: 4, status: "ELIM", fate: "Tersingkir di Grup" }
 ];
+
+function formatEuroM(valM) {
+  if (valM >= 1000) return `€${(valM / 1000).toFixed(2)}M`;
+  return `€${valM}Jt`;
+}
 
 const groupNotes = {
   A: "Dortmund unggul head-to-head atas Atlético Madrid di puncak grup.",
@@ -216,19 +221,19 @@ const knockoutTies = [
 ];
 
 /* --------------------------------------------------------------------------
-   3. DATASET NYATA: Top 10 Pencetak Gol & Distribusi Negara
+   3. DATASET NYATA: Top 10 Pencetak Gol + Harga Pasar 2018/19 (Transfermarkt)
    -------------------------------------------------------------------------- */
 const topScorers = [
-  { player: "Lionel Messi", club: "Barcelona", goals: 12, finalist: false },
-  { player: "Robert Lewandowski", club: "Bayern Munich", goals: 8, finalist: false },
-  { player: "Sergio Agüero", club: "Man City", goals: 6, finalist: false },
-  { player: "Cristiano Ronaldo", club: "Juventus", goals: 6, finalist: false },
-  { player: "Moussa Marega", club: "FC Porto", goals: 6, finalist: false },
-  { player: "Dušan Tadić", club: "Ajax", goals: 6, finalist: false },
-  { player: "Mohamed Salah", club: "Liverpool", goals: 5, finalist: true },
-  { player: "Sadio Mané", club: "Liverpool", goals: 5, finalist: true },
-  { player: "Lucas Moura", club: "Tottenham", goals: 5, finalist: true },
-  { player: "Harry Kane", club: "Tottenham", goals: 5, finalist: true }
+  { player: "Lionel Messi", club: "Barcelona", pos: "RW / CF", age: 31, valueM: 160, apps: 10, goals: 12, assists: 3, finalist: false },
+  { player: "Robert Lewandowski", club: "Bayern Munich", pos: "ST", age: 30, valueM: 70, apps: 8, goals: 8, assists: 0, finalist: false },
+  { player: "Sergio Agüero", club: "Man City", pos: "ST", age: 30, valueM: 75, apps: 7, goals: 6, assists: 1, finalist: false },
+  { player: "Cristiano Ronaldo", club: "Juventus", pos: "LW / ST", age: 34, valueM: 100, apps: 9, goals: 6, assists: 2, finalist: false },
+  { player: "Moussa Marega", club: "FC Porto", pos: "ST", age: 27, valueM: 22, apps: 9, goals: 6, assists: 2, finalist: false },
+  { player: "Dušan Tadić", club: "Ajax", pos: "AM / CF", age: 30, valueM: 25, apps: 12, goals: 6, assists: 5, finalist: false },
+  { player: "Mohamed Salah", club: "Liverpool", pos: "RW", age: 26, valueM: 150, apps: 12, goals: 5, assists: 2, finalist: true },
+  { player: "Sadio Mané", club: "Liverpool", pos: "LW", age: 26, valueM: 120, apps: 13, goals: 5, assists: 1, finalist: true },
+  { player: "Lucas Moura", club: "Tottenham", pos: "RW / ST", age: 26, valueM: 30, apps: 12, goals: 5, assists: 0, finalist: true },
+  { player: "Harry Kane", club: "Tottenham", pos: "ST", age: 25, valueM: 150, apps: 9, goals: 5, assists: 1, finalist: true }
 ];
 
 const countryByStage = {
@@ -333,10 +338,11 @@ function renderStandingsTable(groupKey) {
               ${getClubLogoHTML(t.team, "club-logo-sm")}
               <div class="club-meta">
                 <span>${t.team}</span>
-                <small>${t.country}${groupKey === "ALL" ? ` · Grup ${t.group}` : ""}</small>
+                <small>${t.country}${groupKey === "ALL" ? ` · Grup ${t.group}` : ""} · ${t.coach}</small>
               </div>
             </div>
           </td>
+          <td><span class="val-chip">${formatEuroM(t.valueM)}</span></td>
           <td>${t.pld}</td>
           <td>${t.w}</td>
           <td>${t.d}</td>
@@ -547,6 +553,128 @@ let comebackChartInstance = null;
 let scatterChartInstance = null;
 let scorerChartInstance = null;
 let countryChartInstance = null;
+let clubValueChartInstance = null;
+
+// --- Chart 5: Horizontal Bar Nilai Pasar Skuad 16 Klub Fase Gugur (€ Juta) ---
+function renderClubValueChart(filter = "all") {
+  const knockoutClubs = groupStageTeams
+    .filter((t) => t.status === "R16" || t.status === "finalist")
+    .sort((a, b) => b.valueM - a.valueM);
+
+  let list = knockoutClubs;
+  if (filter === "top8") {
+    list = knockoutClubs.slice(0, 8);
+  } else if (filter === "sf") {
+    const sfTeams = ["Barcelona", "Liverpool", "Tottenham Hotspur", "Ajax"];
+    list = knockoutClubs.filter((t) => sfTeams.includes(t.team));
+  }
+
+  const ctx = document.getElementById("clubValueChart").getContext("2d");
+  if (clubValueChartInstance) clubValueChartInstance.destroy();
+
+  clubValueChartInstance = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: list.map((t) => `${t.team} (${t.country})`),
+      datasets: [
+        {
+          label: "Estimasi Nilai Skuad 2018/19 (€ Juta)",
+          data: list.map((t) => t.valueM),
+          backgroundColor: list.map((t) => {
+            if (t.status === "finalist") return "#D71920";
+            if (t.team === "Ajax") return "#F59E0B";
+            return "#0B1F3A";
+          }),
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 850 },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: "#0B1F3A",
+          padding: 12,
+          callbacks: {
+            label: (c) => {
+              const t = list[c.dataIndex];
+              return [
+                `Nilai Skuad 2018/19: €${t.valueM} Juta (${formatEuroM(t.valueM)})`,
+                `Rata-rata Usia Skuad: ${t.avgAge} tahun`,
+                `Pelatih: ${t.coach}`,
+                `Capaian Akhir: ${t.fate}`
+              ];
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: 1300,
+          title: { display: true, text: "Nilai Pasar Skuad (€ Juta — Transfermarkt 2018/19)", color: "#475569", font: { weight: "600" } },
+          ticks: {
+            color: "#475569",
+            callback: (v) => `€${v}Jt`
+          },
+          grid: { color: "#E2E8F0" }
+        },
+        y: {
+          ticks: { color: "#0F172A", font: { size: 11.5, weight: "600" } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+// --- Tabel Detail Harga Pasar & Efisiensi Top 10 Pemain ---
+function renderPlayerValuationTable(sortBy = "goals") {
+  const list = [...topScorers].sort((a, b) => {
+    if (sortBy === "value") return b.valueM - a.valueM || b.goals - a.goals;
+    if (sortBy === "efficiency") return a.valueM / a.goals - b.valueM / b.goals;
+    if (sortBy === "assists") return b.assists - a.assists || b.goals - a.goals;
+    return b.goals - a.goals || b.assists - a.assists;
+  });
+
+  const tbody = document.getElementById("playerValuationBody");
+  tbody.innerHTML = list
+    .map((p, i) => {
+      const costPerGoal = (p.valueM / p.goals).toFixed(1);
+      const isEfficient = p.valueM / p.goals <= 10;
+      const statusHtml = p.finalist
+        ? `<span class="status-tag tag-finalist">FINALIS</span>`
+        : `<span class="status-tag tag-q">NON-FINALIS</span>`;
+
+      return `
+        <tr class="${p.finalist ? "row-finalist" : ""}">
+          <td><span class="pos-badge ${i < 3 ? "pos-q" : ""}">${i + 1}</span></td>
+          <td>
+            <div class="club-cell">
+              ${getClubLogoHTML(p.club, "club-logo-sm")}
+              <div class="club-meta">
+                <span>${p.player}</span>
+                <small>${p.club}</small>
+              </div>
+            </div>
+          </td>
+          <td>${p.pos}</td>
+          <td>${p.age} thn</td>
+          <td><span class="val-chip">€${p.valueM}Jt</span></td>
+          <td>${p.apps}</td>
+          <td class="pts-cell">${p.goals}</td>
+          <td>${p.assists}</td>
+          <td><span class="eff-pill ${isEfficient ? "eff-best" : ""}">€${costPerGoal}Jt / gol</span></td>
+          <td>${statusHtml}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
 
 // --- Chart 1: Comeback Leg 1 vs Leg 2 (Light Card) ---
 function renderComebackChart(filter = "comeback") {
@@ -712,6 +840,7 @@ function renderScatterChart(statusFilter = "all") {
               const gd = m.gf - m.ga;
               return [
                 `${m.team} (${m.country}) — Grup ${m.group}`,
+                `Valuasi Skuad: ${formatEuroM(m.valueM)} | Pelatih: ${m.coach}`,
                 `Poin: ${m.pts} | GF: ${m.gf} | GA: ${m.ga} (GD: ${gd >= 0 ? "+" + gd : gd})`,
                 `Hasil Akhir: ${m.fate}`
               ];
@@ -864,12 +993,20 @@ document.addEventListener("DOMContentLoaded", () => {
   setupBracketFilters();
 
   renderComebackChart("comeback");
+  renderClubValueChart("all");
+  renderPlayerValuationTable("goals");
   renderScatterChart("all");
   renderScorerChart("all");
   renderCountryChart("qf");
 
   document.getElementById("knockoutFilter").addEventListener("change", (e) => {
     renderComebackChart(e.target.value);
+  });
+  document.getElementById("clubValueFilter").addEventListener("change", (e) => {
+    renderClubValueChart(e.target.value);
+  });
+  document.getElementById("playerSort").addEventListener("change", (e) => {
+    renderPlayerValuationTable(e.target.value);
   });
   document.getElementById("groupStatusFilter").addEventListener("change", (e) => {
     renderScatterChart(e.target.value);
