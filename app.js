@@ -357,6 +357,10 @@ function renderStandingsTable(groupKey) {
     })
     .join("");
 
+  tbody.classList.remove("swap-animate");
+  void tbody.offsetWidth;
+  tbody.classList.add("swap-animate");
+
   // Ringkasan grup di sidebar kiri
   const totalGoals = rows.reduce((sum, r) => sum + r.gf, 0);
   const topTeam = rows[0];
@@ -982,9 +986,87 @@ function animateKPIs() {
 }
 
 /* --------------------------------------------------------------------------
+   SMOOTH SCROLL UX: Progress Bar, Active Nav, Scroll Reveal & Back-to-Top
+   -------------------------------------------------------------------------- */
+function initScrollUX() {
+  const nav = document.querySelector(".site-nav");
+  const progressBar = document.getElementById("scrollProgress");
+  const backToTop = document.getElementById("backToTop");
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+
+  // 1. Scroll Reveal (IntersectionObserver)
+  const revealEls = document.querySelectorAll(".fade-in");
+  if ("IntersectionObserver" in window) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealEls.forEach((el) => revealObs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // 2. Active Nav Link Highlighting
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function updateScrollUI() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+
+    if (progressBar) progressBar.style.width = `${pct}%`;
+    if (nav) nav.classList.toggle("is-scrolled", scrollTop > 16);
+    if (backToTop) backToTop.classList.toggle("show", scrollTop > 420);
+
+    let currentId = sections[0]?.id || "";
+    const triggerY = scrollTop + 140;
+    sections.forEach((sec) => {
+      if (sec.offsetTop <= triggerY) currentId = sec.id;
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+    });
+  }
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateScrollUI();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUI();
+
+  // 3. Back-to-Top Smooth Scroll
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+/* --------------------------------------------------------------------------
    STARTUP & EVENT LISTENERS
    -------------------------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
+  initScrollUX();
   animateKPIs();
   renderStaticClubWidgets();
   renderGroupTabs();
