@@ -7,6 +7,7 @@
    ========================================================================== */
 
 Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.plugins.tooltip.cornerRadius = 12;
 
 /* --------------------------------------------------------------------------
    CLUB METADATA: Logo Resmi ESPN CDN + Fallback SVG Crest Warna Asli Klub
@@ -589,7 +590,8 @@ function renderClubValueChart(filter = "all") {
             if (t.team === "Ajax") return "#F59E0B";
             return "#0B1F3A";
           }),
-          borderRadius: 4
+          borderRadius: 10,
+          borderSkipped: false
         }
       ]
     },
@@ -705,13 +707,13 @@ function renderComebackChart(filter = "comeback") {
           label: "Selisih Gol Leg 1 (Pemenang)",
           data: leg1Data,
           backgroundColor: leg1Data.map((v) => (v < 0 ? "#D71920" : "#94A3B8")),
-          borderRadius: 4
+          borderRadius: 10
         },
         {
           label: "Selisih Gol Leg 2 (Pemenang)",
           data: leg2Data,
           backgroundColor: "#0B1F3A",
-          borderRadius: 4
+          borderRadius: 10
         }
       ]
     },
@@ -884,7 +886,8 @@ function renderScorerChart(filter = "all") {
           label: "Gol",
           data: list.map((p) => p.goals),
           backgroundColor: list.map((p) => (p.finalist ? "#F59E0B" : "#D71920")),
-          borderRadius: 4
+          borderRadius: 10,
+          borderSkipped: false
         }
       ]
     },
