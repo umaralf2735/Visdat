@@ -39,5 +39,6 @@ npx serve .
 ## Anggota
 - [Araya Aliya Citranaya] ([1203230002])
 - [Ahmad Fitra Naufal] ([1203230032])
+- [Rahmadi Rafiansyah] ([1203230075)]
 - [Muhammad Umar Al Faruq] ([1203230004])
 
