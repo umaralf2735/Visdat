@@ -1093,6 +1093,37 @@ body {
   height: 365px;
 }
 
+.chart-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  border: 1.5px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  color: var(--text-body);
+  font-size: 0.86rem;
+}
+
+.chart-fallback strong {
+  color: var(--navy-900);
+  font-size: 0.92rem;
+}
+
+.navy-card .chart-fallback {
+  background: rgba(7, 21, 41, 0.55);
+  border-color: var(--border-dark);
+  color: #cbd5e1;
+}
+
+.navy-card .chart-fallback strong {
+  color: var(--white);
+}
+
 .panel-footnote {
   margin-top: 1rem;
   padding-top: 0.85rem;
@@ -1473,7 +1504,7 @@ body {
   }
 }
 
-.fade-in {
+.js-reveal .fade-in {
   opacity: 0;
   transform: translateY(22px);
   transition:
@@ -1482,7 +1513,7 @@ body {
   will-change: opacity, transform;
 }
 
-.fade-in.is-visible {
+.js-reveal .fade-in.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1540,7 +1571,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-in { opacity: 1; transform: none; transition: none; }
+  .js-reveal .fade-in { opacity: 1; transform: none; transition: none; }
 }
 
 /* ---------- Responsive ---------- */
