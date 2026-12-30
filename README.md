@@ -2,7 +2,7 @@
 
 > Dashboard visualisasi data interaktif UEFA Champions League musim 2018/19 yang menampilkan analisis 32 tim fase grup, 6 comeback epik fase gugur, top scorers, dan dominasi klub Inggris berdasarkan data resmi UEFA & Wikipedia.
 
-🌐 Demo: https://nama-kelompok.vercel.app *(ganti dengan URL Vercel setelah deploy)*
+🌐 Demo: (https://visdat-eight.vercel.app/)
 
 ## Isi Dashboard
 - **Klasemen Fase Grup Interaktif (Grup A – Grup H + Semua 32 Tim)** lengkap dengan logo klub, P/W/D/L/GF/GA/GD/PTS, dan status kelolosan.
