@@ -6,8 +6,14 @@
    - FBref 2018–19 Champions League Stats
    ========================================================================== */
 
-Chart.defaults.font.family = "'Inter', sans-serif";
-Chart.defaults.plugins.tooltip.cornerRadius = 12;
+function isChartAvailable() {
+  return typeof window !== "undefined" && typeof window.Chart !== "undefined";
+}
+
+if (isChartAvailable()) {
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.plugins.tooltip.cornerRadius = 12;
+}
 
 /* --------------------------------------------------------------------------
    CLUB METADATA: Logo Resmi ESPN CDN + Fallback SVG Crest Warna Asli Klub
@@ -260,17 +266,18 @@ const countryByStage = {
   }
 };
 
-const countryColors = [
-  "#D71920", // Inggris - Crimson
-  "#F59E0B", // Spanyol - Gold
-  "#38BDF8", // Jerman - Sky
-  "#10B981", // Italia - Emerald
-  "#818CF8", // Prancis - Indigo
-  "#EC4899", // Portugal - Pink
-  "#FB923C", // Belanda - Orange
-  "#A78BFA", // Rusia - Violet
-  "#64748B"  // Lainnya - Slate
-];
+const countryColorMap = {
+  "Inggris": "#D71920",
+  "Inggris (All-English Final)": "#D71920",
+  "Spanyol": "#F59E0B",
+  "Jerman": "#38BDF8",
+  "Italia": "#10B981",
+  "Prancis": "#818CF8",
+  "Portugal": "#EC4899",
+  "Belanda": "#FB923C",
+  "Rusia": "#A78BFA",
+  "Lainnya": "#64748B"
+};
 
 /* --------------------------------------------------------------------------
    RENDER KLASEMEN FASE GRUP (GRUP A–H + SEMUA 32 TIM)
@@ -560,8 +567,28 @@ let scorerChartInstance = null;
 let countryChartInstance = null;
 let clubValueChartInstance = null;
 
+function showChartFallback(canvasId, chartName) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const wrap = canvas.parentElement;
+  if (!wrap || wrap.querySelector(".chart-fallback")) return;
+  canvas.style.display = "none";
+  const fallback = document.createElement("div");
+  fallback.className = "chart-fallback";
+  fallback.setAttribute("role", "status");
+  fallback.innerHTML = `
+    <strong>Grafik "${chartName}" tidak dapat dimuat</strong>
+    <span>Pustaka Chart.js gagal dimuat dari CDN. Periksa koneksi internet lalu muat ulang halaman.</span>
+  `;
+  wrap.appendChild(fallback);
+}
+
 // --- Chart 5: Horizontal Bar Nilai Pasar Skuad 16 Klub Fase Gugur (€ Juta) ---
 function renderClubValueChart(filter = "all") {
+  if (!isChartAvailable()) {
+    showChartFallback("clubValueChart", "Nilai Pasar Skuad 16 Klub");
+    return;
+  }
   const knockoutClubs = groupStageTeams
     .filter((t) => t.status === "R16" || t.status === "finalist")
     .sort((a, b) => b.valueM - a.valueM);
@@ -684,6 +711,10 @@ function renderPlayerValuationTable(sortBy = "goals") {
 
 // --- Chart 1: Comeback Leg 1 vs Leg 2 (Light Card) ---
 function renderComebackChart(filter = "comeback") {
+  if (!isChartAvailable()) {
+    showChartFallback("comebackChart", "Knockout Comebacks");
+    return;
+  }
   let filtered = knockoutTies;
   if (filter === "comeback") {
     filtered = knockoutTies.filter((t) => t.comeback);
@@ -763,6 +794,10 @@ function renderComebackChart(filter = "comeback") {
 
 // --- Chart 2: Scatter Plot GF vs GA 32 Tim (Light Card) ---
 function renderScatterChart(statusFilter = "all") {
+  if (!isChartAvailable()) {
+    showChartFallback("scatterChart", "Attack vs Defense");
+    return;
+  }
   const toPoints = (list) => list.map((t) => ({ x: t.gf, y: t.ga, meta: t }));
 
   const groups = {
@@ -870,6 +905,10 @@ function renderScatterChart(statusFilter = "all") {
 
 // --- Chart 3: Top Scorers (Deep Navy Band) ---
 function renderScorerChart(filter = "all") {
+  if (!isChartAvailable()) {
+    showChartFallback("scorerChart", "Top 10 Pencetak Gol");
+    return;
+  }
   let list = topScorers;
   if (filter === "finalist") list = topScorers.filter((p) => p.finalist);
   else if (filter === "non-finalist") list = topScorers.filter((p) => !p.finalist);
@@ -926,6 +965,10 @@ function renderScorerChart(filter = "all") {
 
 // --- Chart 4: Country Dominance (Deep Navy Band) ---
 function renderCountryChart(stage = "qf") {
+  if (!isChartAvailable()) {
+    showChartFallback("countryChart", "Dominasi Negara per Babak");
+    return;
+  }
   const selected = countryByStage[stage];
   const total = selected.data.reduce((a, b) => a + b, 0);
 
@@ -939,7 +982,7 @@ function renderCountryChart(stage = "qf") {
       datasets: [
         {
           data: selected.data,
-          backgroundColor: countryColors.slice(0, selected.labels.length),
+          backgroundColor: selected.labels.map((label) => countryColorMap[label] || "#64748B"),
           borderColor: "#132D52",
           borderWidth: 2.5,
           hoverOffset: 8
@@ -1000,6 +1043,7 @@ function initScrollUX() {
   // 1. Scroll Reveal (IntersectionObserver)
   const revealEls = document.querySelectorAll(".fade-in");
   if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal");
     const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
